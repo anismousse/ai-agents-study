@@ -1,0 +1,157 @@
+{
+  "id": "week-7-gateways-auth-registries",
+  "category": "weekly",
+  "week": 7,
+  "title": "Week 7: Gateways, Authorization and Registries",
+  "readings": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "description": "MCP authorization, MCP security best practices, the MCP Registry, sandboxing",
+  "questions": [
+    {
+      "prompt": "In MCP authorization over HTTP, what role does a protected MCP server play?",
+      "options": [
+        {
+          "id": "a",
+          "text": "OAuth authorization server"
+        },
+        {
+          "id": "b",
+          "text": "OAuth 2.1 resource server"
+        },
+        {
+          "id": "c",
+          "text": "OAuth client"
+        },
+        {
+          "id": "d",
+          "text": "Identity provider"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The MCP server is a resource server that accepts access tokens. The MCP client is the OAuth client; the authorization server is a separate role that may or may not be co-hosted."
+    },
+    {
+      "prompt": "A gateway receives a user's token and forwards it unchanged to a downstream API. What does the MCP spec call this, and is it allowed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Token exchange; it's the recommended pattern"
+        },
+        {
+          "id": "b",
+          "text": "Token passthrough; it's explicitly forbidden"
+        },
+        {
+          "id": "c",
+          "text": "Delegation; it's allowed if PKCE was used"
+        },
+        {
+          "id": "d",
+          "text": "Federation; it's allowed for internal APIs"
+        }
+      ],
+      "correct": "b",
+      "explanation": "MCP servers MUST NOT accept tokens not issued for them, and passthrough is explicitly forbidden. It breaks audience boundaries, bypasses controls like rate limiting, and ruins the audit trail.",
+      "hint": "Think about audit logs and audience claims."
+    },
+    {
+      "prompt": "Which mechanism lets an MCP client request a token bound to one specific MCP server?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The resource parameter (RFC 8707)"
+        },
+        {
+          "id": "b",
+          "text": "A server-specific scope string"
+        },
+        {
+          "id": "c",
+          "text": "A custom X-MCP-Server header"
+        },
+        {
+          "id": "d",
+          "text": "PKCE's code_challenge value"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Clients MUST send the server's canonical URI as the resource parameter in authorization and token requests. Servers MUST check the token's audience is themselves. PKCE protects the code exchange but doesn't bind the token to a server."
+    },
+    {
+      "prompt": "What does the MCP security guidance recommend for scopes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Request all scopes up front so users see one prompt"
+        },
+        {
+          "id": "b",
+          "text": "Start minimal and step up with targeted challenges"
+        },
+        {
+          "id": "c",
+          "text": "Use one broad scope per server to keep checks simple"
+        },
+        {
+          "id": "d",
+          "text": "Skip scopes and enforce access with network rules"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Least privilege with incremental elevation limits the blast radius of a stolen token and keeps audit logs meaningful. Omnibus scopes are listed as a common mistake."
+    },
+    {
+      "prompt": "Claude Code's sandbox enforces two boundaries. Why are both needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each covers a different OS, so both are needed"
+        },
+        {
+          "id": "b",
+          "text": "Either alone leaves a path to steal data or escape"
+        },
+        {
+          "id": "c",
+          "text": "Filesystem rules stop malware; network rules stop cost"
+        },
+        {
+          "id": "d",
+          "text": "They are redundant layers in case one fails to load"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Without network isolation, a compromised agent can send out files like SSH keys. Without filesystem isolation, it can escape the sandbox to reach the network. Anthropic reports sandboxing cut permission prompts by 84%."
+    },
+    {
+      "prompt": "The 2026-07-28 MCP spec removed protocol sessions. How should a server keep state across tool calls?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mint a handle the model passes back, bound to the token's user"
+        },
+        {
+          "id": "b",
+          "text": "Keep using the Mcp-Session-Id header for stateful servers"
+        },
+        {
+          "id": "c",
+          "text": "Accept any caller that presents a valid state handle"
+        },
+        {
+          "id": "d",
+          "text": "Keep state in the model's context and resend it each call"
+        }
+      ],
+      "correct": "a",
+      "explanation": "The handshake and Mcp-Session-Id are gone. Return a random, expiring handle as a tool result, take it back as an argument, and bind it to the user from the verified token. Possessing a handle is never authentication."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "week-1-agent-loop-basics",
+  "category": "weekly",
+  "week": 1,
+  "title": "Week 1: Agent Loop Basics",
+  "readings": [
+    1,
+    2,
+    3
+  ],
+  "description": "Building effective agents, Lilian Weng, ReAct and Toolformer",
+  "questions": [
+    {
+      "prompt": "In Anthropic's \"Building effective agents,\" what separates an agent from a workflow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agents call tools; workflows only generate text"
+        },
+        {
+          "id": "b",
+          "text": "Agents let the LLM pick its next steps; workflows follow code paths"
+        },
+        {
+          "id": "c",
+          "text": "Agents run many LLM calls in parallel; workflows run them in order"
+        },
+        {
+          "id": "d",
+          "text": "Agents keep long-term memory; workflows start fresh every request"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Workflows follow paths you coded in advance. Agents let the model decide the next step and which tools to call, trading predictability for flexibility.",
+      "hint": "Think about who decides the next step."
+    },
+    {
+      "prompt": "In an agent loop you build with client-side tools, who actually executes a tool call?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model itself, by simulating what the tool would return"
+        },
+        {
+          "id": "b",
+          "text": "The MCP specification, which routes the call automatically"
+        },
+        {
+          "id": "c",
+          "text": "Your harness code, after the model emits a structured tool call"
+        },
+        {
+          "id": "d",
+          "text": "The schema validator, before the model sees the result"
+        }
+      ],
+      "correct": "c",
+      "explanation": "The model only produces a request (tool name plus JSON arguments). Your code runs it and sends the result back. That boundary is where a platform enforces permissions and logging."
+    },
+    {
+      "prompt": "What is the core idea of the ReAct paper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Interleave reasoning with actions, feeding each observation back in"
+        },
+        {
+          "id": "b",
+          "text": "Fine-tune on tool-use examples the model generates and filters itself"
+        },
+        {
+          "id": "c",
+          "text": "Plan every action up front, then execute without revising the plan"
+        },
+        {
+          "id": "d",
+          "text": "Retrieve documents first, then reason over them in a single pass"
+        }
+      ],
+      "correct": "a",
+      "explanation": "ReAct alternates thought, action and observation, the ancestor of today's agent loops. Option B describes Toolformer, the other paper in this week's reading."
+    },
+    {
+      "prompt": "Lilian Weng's agent overview names three key components alongside the LLM. Which set is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retrieval, ranking, generation"
+        },
+        {
+          "id": "b",
+          "text": "Planning, memory, tool use"
+        },
+        {
+          "id": "c",
+          "text": "Perception, reasoning, reflection"
+        },
+        {
+          "id": "d",
+          "text": "Prompting, fine-tuning, RLHF"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Planning (task decomposition, reflection), memory (short and long term) and tool use (external APIs) are her three pillars."
+    },
+    {
+      "prompt": "What does \"Building effective agents\" recommend as a starting point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pick an agent framework early so you can scale without rewrites"
+        },
+        {
+          "id": "b",
+          "text": "Start simple; add agentic complexity only when it measurably helps"
+        },
+        {
+          "id": "c",
+          "text": "Give the agent broad tool access first, then prune unused tools"
+        },
+        {
+          "id": "d",
+          "text": "Use several specialized agents so each prompt stays short"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Many problems are solved by a single well-prompted LLM call or a simple workflow. Reach for autonomous agents only when that falls short."
+    }
+  ]
+}

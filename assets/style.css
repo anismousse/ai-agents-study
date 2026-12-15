@@ -1,0 +1,129 @@
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --text: #1c1c1a;
+  --muted: #6b6a64;
+  --border: #e3e1d8;
+  --accent: #1f5f8b;
+  --accent-soft: #e6eff6;
+  --good: #2e7d4f;
+  --good-soft: #e5f3ea;
+  --bad: #b3412f;
+  --bad-soft: #f8e7e3;
+  --warn: #8a5a00;
+  --warn-soft: #fbf0d6;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --surface: #1d1d1b;
+    --text: #ecebe6;
+    --muted: #a3a29b;
+    --border: #33322e;
+    --accent: #7db4dc;
+    --accent-soft: #1f2d38;
+    --good: #6cc492;
+    --good-soft: #1b2e23;
+    --bad: #ec8b78;
+    --bad-soft: #3a211c;
+    --warn: #e6b85c;
+    --warn-soft: #362b14;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+header.site { margin-bottom: 28px; }
+header.site h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.01em; }
+header.site p { margin: 0; color: var(--muted); }
+h2 { font-size: 1.15rem; margin: 36px 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color .15s, transform .15s;
+}
+a.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.card .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 600; }
+.card h3 { margin: 0; font-size: 1rem; }
+.card .meta { font-size: 0.85rem; color: var(--muted); margin-top: auto; display: flex; justify-content: space-between; gap: 8px; }
+.card.final { border-width: 2px; border-color: var(--accent); }
+.score-pill { font-weight: 600; color: var(--good); }
+
+.progress-summary { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
+.bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; flex: 1; }
+.bar > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+.table-scroll { overflow-x: auto; }
+.group-label { font-weight: 600; font-size: .85rem; color: var(--muted); margin: 18px 0 6px; }
+
+/* quiz */
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+.topbar a { text-decoration: none; font-size: .9rem; }
+.qcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.qnum { font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+.prompt { font-size: 1.1rem; font-weight: 600; margin: 0 0 16px; }
+.options { display: grid; gap: 10px; }
+.opt {
+  text-align: left; font: inherit; color: inherit;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .key { font-weight: 700; color: var(--muted); min-width: 1.2em; }
+.opt.correct { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { cursor: default; }
+.feedback { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: .95rem; }
+.feedback.good { background: var(--good-soft); }
+.feedback.bad { background: var(--bad-soft); }
+.actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.hint { margin-top: 12px; font-size: .9rem; color: var(--muted); font-style: italic; }
+.result-head { text-align: center; padding: 10px 0 18px; }
+.result-head .big { font-size: 2.6rem; font-weight: 700; }
+.review-item { border-top: 1px solid var(--border); padding: 14px 0; }
+.review-item:first-child { border-top: none; }
+.review-item .ans { font-size: .92rem; margin-top: 4px; }
+.review-item .ans.good { color: var(--good); }
+.review-item .ans.bad { color: var(--bad); }
+footer { margin-top: 48px; font-size: .8rem; color: var(--muted); }
+
+/* v2: nav, tags, status badges */
+.toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: -12px 0 22px; }
+.toc a { text-decoration: none; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pri { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pri-core { background: var(--accent-soft); color: var(--accent); }
+.pri-context { background: var(--warn-soft); color: var(--warn); }
+.pri-foundation { background: var(--border); color: var(--muted); }
+.status { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.status-open { background: var(--bad-soft); color: var(--bad); }
+.status-in-discussion { background: var(--warn-soft); color: var(--warn); }
+.status-resolved { background: var(--good-soft); color: var(--good); }
+code { font-size: .85em; background: var(--border); padding: 1px 5px; border-radius: 4px; }

@@ -1,0 +1,400 @@
+{
+  "id": "final-test",
+  "category": "final",
+  "week": null,
+  "title": "Final Test: AI Infra Foundations",
+  "readings": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "description": "16 questions across all seven weeks, weighted toward platform scenarios",
+  "questions": [
+    {
+      "prompt": "Your platform has 400 functions you want agents to use. What's the best first approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load all 400 so the model never misses the right one"
+        },
+        {
+          "id": "b",
+          "text": "Defer-load behind tool search; consolidate common flows"
+        },
+        {
+          "id": "c",
+          "text": "Split them across 20 sub-agents with 20 tools each"
+        },
+        {
+          "id": "d",
+          "text": "Expose only the top 20 by usage and drop the rest"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Tool search avoids schema bloat and context rot; consolidation cuts the number of choices the model has to make."
+    },
+    {
+      "prompt": "A user asks for a factor backtest done \"the house way.\" What's the best fit for encoding that method?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new tool that wraps the backtest engine"
+        },
+        {
+          "id": "b",
+          "text": "A skill with the method written in SKILL.md"
+        },
+        {
+          "id": "c",
+          "text": "A longer system prompt loaded every session"
+        },
+        {
+          "id": "d",
+          "text": "A model fine-tuned on past backtests"
+        }
+      ],
+      "correct": "b",
+      "explanation": "A method is procedure, which is what skills are for. A skill loads only when relevant and can call the underlying tools. A tool wraps an action, not a way of working."
+    },
+    {
+      "prompt": "Agents keep picking the wrong skill. What should you change first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The skill's description"
+        },
+        {
+          "id": "b",
+          "text": "The model's temperature"
+        },
+        {
+          "id": "c",
+          "text": "The skill's scripts"
+        },
+        {
+          "id": "d",
+          "text": "The skill's name"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Selection happens on the description. Make it specific about what the skill does and when to use it, then re-run your eval."
+    },
+    {
+      "prompt": "Who executes a tool call in the agent loop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model"
+        },
+        {
+          "id": "b",
+          "text": "The harness"
+        },
+        {
+          "id": "c",
+          "text": "The MCP spec"
+        },
+        {
+          "id": "d",
+          "text": "The user"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The model requests; the harness executes and returns results. Permissions and logging live at that boundary."
+    },
+    {
+      "prompt": "Which is an \"isolate\" technique in LangChain's model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Summarizing old turns into a short recap"
+        },
+        {
+          "id": "b",
+          "text": "Saving notes to a file outside the window"
+        },
+        {
+          "id": "c",
+          "text": "Delegating a subtask to a sub-agent"
+        },
+        {
+          "id": "d",
+          "text": "Retrieving only the relevant documents"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Summarizing is compress, saving notes is write, retrieving is select."
+    },
+    {
+      "prompt": "You change the tool list in the middle of every session. What production cost does Manus warn about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KV-cache misses, raising latency and cost"
+        },
+        {
+          "id": "b",
+          "text": "Slower tool execution on the server side"
+        },
+        {
+          "id": "c",
+          "text": "Loss of the user's earlier messages"
+        },
+        {
+          "id": "d",
+          "text": "A smaller effective context window"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Tool definitions sit in the prefix; changing them breaks the cache. Mask instead."
+    },
+    {
+      "prompt": "An agent pulls 50,000 rows to compute one average. Which pattern helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paste the rows into context in compressed form"
+        },
+        {
+          "id": "b",
+          "text": "Compute it in a sandbox and return one number"
+        },
+        {
+          "id": "c",
+          "text": "Page the rows into context 1,000 at a time"
+        },
+        {
+          "id": "d",
+          "text": "Switch to a model with a larger window"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Keep bulk data out of context; return only what the model needs."
+    },
+    {
+      "prompt": "An agent reads client research notes, browses external news, and can post to chat. What's the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Context rot from long research notes"
+        },
+        {
+          "id": "b",
+          "text": "Lethal trifecta: injected news could leak notes"
+        },
+        {
+          "id": "c",
+          "text": "KV-cache misses from frequent browsing"
+        },
+        {
+          "id": "d",
+          "text": "Tool-schema bloat from too many sources"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Private data plus untrusted content plus an outbound channel. Remove a leg for that agent."
+    },
+    {
+      "prompt": "What's the right way to know whether a tool or skill change helped?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Try a handful of prompts by hand, before and after"
+        },
+        {
+          "id": "b",
+          "text": "Rerun a fixed eval set; compare success and cost"
+        },
+        {
+          "id": "c",
+          "text": "Ship behind a flag and watch for complaints"
+        },
+        {
+          "id": "d",
+          "text": "Ask the model to compare old and new versions"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Evals turn opinion into measurement, which is the key habit in this field."
+    },
+    {
+      "prompt": "MCP's three server primitives are:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tools, resources, prompts"
+        },
+        {
+          "id": "b",
+          "text": "Skills, agents, memories"
+        },
+        {
+          "id": "c",
+          "text": "Models, metrics, datasets"
+        },
+        {
+          "id": "d",
+          "text": "Hooks, plugins, themes"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Tools are actions, resources are data, prompts are templates."
+    },
+    {
+      "prompt": "Why does progressive disclosure scale to many skills?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skill files are compressed before loading"
+        },
+        {
+          "id": "b",
+          "text": "Only metadata loads until a skill is used"
+        },
+        {
+          "id": "c",
+          "text": "The model caches skills it has used before"
+        },
+        {
+          "id": "d",
+          "text": "Skills run as separate processes"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Dozens of skills cost roughly a few thousand tokens of metadata until one is activated."
+    },
+    {
+      "prompt": "When should you prefer a simple workflow over an autonomous agent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whenever the task needs more than one tool"
+        },
+        {
+          "id": "b",
+          "text": "When the steps are known and predictable"
+        },
+        {
+          "id": "c",
+          "text": "When the task is open-ended and exploratory"
+        },
+        {
+          "id": "d",
+          "text": "Only when the agent has no tool access"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Agents earn their cost on open-ended problems where the path can't be predicted."
+    },
+    {
+      "prompt": "A product team wants to publish a new tool to the shared catalog. Which check belongs in the platform team's publish pipeline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewriting the product team's business logic"
+        },
+        {
+          "id": "b",
+          "text": "Checking description, schema, scopes and owner"
+        },
+        {
+          "id": "c",
+          "text": "Choosing which model the agent will run on"
+        },
+        {
+          "id": "d",
+          "text": "Tuning compaction thresholds for the runtime"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The team that owns the catalog and publishing is the natural gate for quality and permission metadata. Model choice and compaction belong to whoever runs the agent runtime."
+    },
+    {
+      "prompt": "Where should a gateway get the user identity it uses for permission checks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A user_id argument the model includes in the call"
+        },
+        {
+          "id": "b",
+          "text": "The verified access token"
+        },
+        {
+          "id": "c",
+          "text": "The session ID from the MCP handshake"
+        },
+        {
+          "id": "d",
+          "text": "The user's name from the conversation history"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Tool arguments and conversation text can be shaped by prompt injection. Identity comes from the validated token. The 2026-07-28 spec also removed the handshake and session IDs."
+    },
+    {
+      "prompt": "An enterprise wants to use public MCP servers but only after internal review. What does the MCP Registry design suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Point every client straight at the public registry"
+        },
+        {
+          "id": "b",
+          "text": "Run a private subregistry fed by the public one"
+        },
+        {
+          "id": "c",
+          "text": "Let each team install servers from GitHub directly"
+        },
+        {
+          "id": "d",
+          "text": "Block MCP and wrap every API by hand instead"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The MCP Registry is meant to feed downstream subregistries. An enterprise can curate and approve entries in its own private registry."
+    },
+    {
+      "prompt": "Why should catalog metadata (names, descriptions, tags) be treated as a contract with the agent runtime?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's only shown in the admin UI, not to the model"
+        },
+        {
+          "id": "b",
+          "text": "Runtime tool search selects tools based on it"
+        },
+        {
+          "id": "c",
+          "text": "It sets each tool's billing rate in metering"
+        },
+        {
+          "id": "d",
+          "text": "The model ignores it once a tool is loaded"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The agent runtime chooses what to load from what the catalog publishes. Changing metadata changes agent behavior, so version it and test it."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "week-4-skills",
+  "category": "weekly",
+  "week": 4,
+  "title": "Week 4: Skills",
+  "readings": [
+    9,
+    10,
+    11
+  ],
+  "description": "Agent Skills design, the spec, and Osmani's skill library",
+  "questions": [
+    {
+      "prompt": "What is the minimum required content of an Agent Skill?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A SKILL.md file plus at least one script in scripts/"
+        },
+        {
+          "id": "b",
+          "text": "A folder with SKILL.md holding name and description"
+        },
+        {
+          "id": "c",
+          "text": "A manifest.json declaring the skill's tools and scopes"
+        },
+        {
+          "id": "d",
+          "text": "An MCP server that exposes the skill as a tool"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Scripts and reference files are optional. The SKILL.md with its frontmatter is what makes it a skill."
+    },
+    {
+      "prompt": "Put the three tiers of progressive disclosure in order of when they load.",
+      "options": [
+        {
+          "id": "a",
+          "text": "SKILL.md body → name/description → bundled files"
+        },
+        {
+          "id": "b",
+          "text": "Bundled files → name/description → SKILL.md body"
+        },
+        {
+          "id": "c",
+          "text": "Name/description → SKILL.md body → bundled files"
+        },
+        {
+          "id": "d",
+          "text": "Name/description → bundled files → SKILL.md body"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Metadata (~100 tokens per skill) loads at startup, the SKILL.md body when the skill activates, and bundled files only when needed. That's why dozens of skills cost little until one is used."
+    },
+    {
+      "prompt": "Which part of a skill most determines whether the agent picks it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The directory name"
+        },
+        {
+          "id": "b",
+          "text": "The description field"
+        },
+        {
+          "id": "c",
+          "text": "The first heading in the body"
+        },
+        {
+          "id": "d",
+          "text": "The bundled scripts"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The description (max 1,024 characters) is what the agent sees when choosing. \"Helps with documents\" gives it nothing to go on."
+    },
+    {
+      "prompt": "Best one-line distinction between skills and MCP tools:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skills run in the agent's process; MCP tools run remotely"
+        },
+        {
+          "id": "b",
+          "text": "Skills package know-how; MCP gives live access to tools and data"
+        },
+        {
+          "id": "c",
+          "text": "Skills are for coding agents; MCP is for chat assistants"
+        },
+        {
+          "id": "d",
+          "text": "MCP replaced skills; skills remain for compatibility"
+        }
+      ],
+      "correct": "b",
+      "explanation": "They're complementary: a skill tells the agent how to do a task, often using MCP tools to do it."
+    },
+    {
+      "prompt": "In Addy Osmani's library, what role does the using-agent-skills meta-skill play?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Installs and updates the other skills in the library"
+        },
+        {
+          "id": "b",
+          "text": "Routes each task to whichever skills apply"
+        },
+        {
+          "id": "c",
+          "text": "Runs the evidence checks at the end of each skill"
+        },
+        {
+          "id": "d",
+          "text": "Loads all skills at startup so none are missed"
+        }
+      ],
+      "correct": "b",
+      "explanation": "A small router skill keeps a 20-skill library from being loaded all at once."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "week-3-context-engineering",
+  "category": "weekly",
+  "week": 3,
+  "title": "Week 3: Context Engineering",
+  "readings": [
+    5,
+    6,
+    8
+  ],
+  "description": "Anthropic, LangChain and Manus on context engineering",
+  "questions": [
+    {
+      "prompt": "Anthropic's context engineering post frames the goal as:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Include every relevant document so nothing is missed"
+        },
+        {
+          "id": "b",
+          "text": "Find the smallest set of high-signal tokens that works"
+        },
+        {
+          "id": "c",
+          "text": "Keep the system prompt minimal; put detail in tool results"
+        },
+        {
+          "id": "d",
+          "text": "Never change earlier context, to maximize cache reuse"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Context is a finite attention budget with diminishing returns, so curation beats volume."
+    },
+    {
+      "prompt": "In LangChain's write / select / compress / isolate model, spawning a sub-agent with its own context window is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write"
+        },
+        {
+          "id": "b",
+          "text": "Select"
+        },
+        {
+          "id": "c",
+          "text": "Compress"
+        },
+        {
+          "id": "d",
+          "text": "Isolate"
+        }
+      ],
+      "correct": "d",
+      "explanation": "Isolation splits work across separate contexts. Write saves info outside the window, select pulls it in, compress summarizes or trims."
+    },
+    {
+      "prompt": "Manus calls one metric the most important for a production agent. Which?",
+      "options": [
+        {
+          "id": "a",
+          "text": "KV-cache hit rate"
+        },
+        {
+          "id": "b",
+          "text": "Tool-call success rate"
+        },
+        {
+          "id": "c",
+          "text": "Tokens per completed task"
+        },
+        {
+          "id": "d",
+          "text": "Time to first token"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Agents have long, append-heavy contexts. A stable prefix keeps cache hits high, cutting latency and cost."
+    },
+    {
+      "prompt": "Why does Manus mask unavailable tools instead of removing their definitions mid-session?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The API rejects tool lists that change mid-conversation"
+        },
+        {
+          "id": "b",
+          "text": "It breaks the cache and confuses references in history"
+        },
+        {
+          "id": "c",
+          "text": "Masked tools cost no tokens, so masking is cheaper"
+        },
+        {
+          "id": "d",
+          "text": "Removing a tool resets the model's memory of the goal"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Tool definitions sit near the front of context, so changing them breaks the cached prefix. Masking constrains choices without that cost."
+    },
+    {
+      "prompt": "Which set lists Anthropic's techniques for long-horizon tasks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine-tuning, distillation, quantization"
+        },
+        {
+          "id": "b",
+          "text": "Compaction, structured notes, sub-agents"
+        },
+        {
+          "id": "c",
+          "text": "Larger windows, longer prompts, low temperature"
+        },
+        {
+          "id": "d",
+          "text": "Prompt caching, RAG, tool search"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Compaction summarizes history, notes persist state outside the window, and sub-agents return condensed results."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "week-2-tool-design",
+  "category": "weekly",
+  "week": 2,
+  "title": "Week 2: Tool Design",
+  "readings": [
+    4,
+    7
+  ],
+  "description": "Writing effective tools for agents, Context Rot",
+  "questions": [
+    {
+      "prompt": "You're exposing a calendar API to an agent. Which design does Anthropic's tool-writing guidance favor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One tool per endpoint, so the model can compose any workflow"
+        },
+        {
+          "id": "b",
+          "text": "A consolidated schedule_event tool that finds a slot and books it"
+        },
+        {
+          "id": "c",
+          "text": "One generic http_request tool, so new endpoints need no new tools"
+        },
+        {
+          "id": "d",
+          "text": "Read-only listing tools, with writes handled outside the agent"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Wrapping every endpoint pushes orchestration onto the model and wastes context. Consolidated tools matching real tasks work better."
+    },
+    {
+      "prompt": "Why namespace tool names, for example bql_query vs. news_search?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefixes let the gateway route calls without reading schemas"
+        },
+        {
+          "id": "b",
+          "text": "Prefixes shorten definitions and so reduce tokens per tool"
+        },
+        {
+          "id": "c",
+          "text": "Prefixes help the model tell similar tools apart"
+        },
+        {
+          "id": "d",
+          "text": "Prefixes are required to pass JSON schema validation"
+        }
+      ],
+      "correct": "c",
+      "explanation": "With many tools loaded, clear prefixes by service or resource reduce selection mistakes."
+    },
+    {
+      "prompt": "A tool returns records with opaque internal UUIDs. What does the guidance suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return UUIDs only, since they are unambiguous and compact"
+        },
+        {
+          "id": "b",
+          "text": "Return readable fields, with an option for concise or detailed"
+        },
+        {
+          "id": "c",
+          "text": "Return the full raw record so a second call is never needed"
+        },
+        {
+          "id": "d",
+          "text": "Return UUIDs plus a separate tool that resolves them to names"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Models reason better over names than cryptic IDs. A response-format parameter lets the agent trade detail for tokens."
+    },
+    {
+      "prompt": "What's the most useful way to evaluate a set of tools?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unit-test every code path and require full coverage"
+        },
+        {
+          "id": "b",
+          "text": "Run realistic tasks; track success, calls, tokens and errors"
+        },
+        {
+          "id": "c",
+          "text": "Have the model rate each description for clarity"
+        },
+        {
+          "id": "d",
+          "text": "Benchmark each tool's latency under synthetic load"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Tool quality shows up in agent behavior. Eval transcripts also reveal confusing descriptions you can fix."
+    },
+    {
+      "prompt": "What did Chroma's Context Rot report find?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accuracy holds steady until the window is nearly full"
+        },
+        {
+          "id": "b",
+          "text": "Only small models degrade; frontier models stay stable"
+        },
+        {
+          "id": "c",
+          "text": "Reliability drops as input grows, even on simple tasks"
+        },
+        {
+          "id": "d",
+          "text": "Performance drops only when inputs contain distractors"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Chroma tested 18 models and found performance grows less reliable as input length grows, even on simple tasks. Distractors make it worse, but they aren't required for the drop."
+    }
+  ]
+}

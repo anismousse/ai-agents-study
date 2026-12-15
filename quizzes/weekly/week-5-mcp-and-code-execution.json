@@ -1,0 +1,128 @@
+{
+  "id": "week-5-mcp-and-code-execution",
+  "category": "weekly",
+  "week": 5,
+  "title": "Week 5: MCP and Code Execution",
+  "readings": [
+    10,
+    12
+  ],
+  "description": "MCP spec, advanced tool use, code execution with MCP",
+  "questions": [
+    {
+      "prompt": "Which three primitives does an MCP server expose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tools, resources, prompts"
+        },
+        {
+          "id": "b",
+          "text": "Tools, skills, agents"
+        },
+        {
+          "id": "c",
+          "text": "Tools, memories, sessions"
+        },
+        {
+          "id": "d",
+          "text": "Tools, schemas, policies"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Tools are model-controlled actions, resources are application-provided data, and prompts are user-selected templates."
+    },
+    {
+      "prompt": "What are MCP's two standard transports?",
+      "options": [
+        {
+          "id": "a",
+          "text": "stdio and Streamable HTTP"
+        },
+        {
+          "id": "b",
+          "text": "gRPC and WebSockets"
+        },
+        {
+          "id": "c",
+          "text": "stdio and gRPC"
+        },
+        {
+          "id": "d",
+          "text": "HTTP+SSE and WebSockets"
+        }
+      ],
+      "correct": "a",
+      "explanation": "stdio suits local servers launched by the client; Streamable HTTP suits remote servers. The older HTTP+SSE transport is deprecated."
+    },
+    {
+      "prompt": "How does Anthropic's tool search keep definitions out of context?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Definitions are compressed and expanded by the API on demand"
+        },
+        {
+          "id": "b",
+          "text": "Tools marked defer_loading stay hidden until the model searches"
+        },
+        {
+          "id": "c",
+          "text": "Only recently used tools are kept; older ones are evicted"
+        },
+        {
+          "id": "d",
+          "text": "Definitions move to an index that the user has to query"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Only searched-for tools get loaded, which fixes tool-schema bloat at large catalog sizes."
+    },
+    {
+      "prompt": "In the code-execution-with-MCP pattern, where do large intermediate results go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Into the model's context, after the harness summarizes them"
+        },
+        {
+          "id": "b",
+          "text": "In the sandbox; code filters them and returns only what's needed"
+        },
+        {
+          "id": "c",
+          "text": "Into the MCP server's cache, ready for the next tool call"
+        },
+        {
+          "id": "d",
+          "text": "Streamed to the model in pages it requests one at a time"
+        }
+      ],
+      "correct": "b",
+      "explanation": "The agent writes code against tools presented as APIs. Data is processed in the sandbox, saving large amounts of tokens."
+    },
+    {
+      "prompt": "Why is the code-execution pattern a natural fit for a Python data-analysis platform?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need for gateway permission checks"
+        },
+        {
+          "id": "b",
+          "text": "Users already work in Python against large datasets"
+        },
+        {
+          "id": "c",
+          "text": "It lets the agent skip tool definitions entirely"
+        },
+        {
+          "id": "d",
+          "text": "It makes model output deterministic for audits"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Users already analyze big data in Python there, so an agent writing Python against tools matches how the platform works."
+    }
+  ]
+}

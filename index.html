@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agents Study Plan</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <h1>AI Agents Study Plan</h1>
+      <p>A seven-week study plan on agents, tools, skills, MCP and gateways, with a quiz after each week and a final test.</p>
+    </header>
+
+    <nav class="toc small">
+      <a href="#quizzes">Quizzes</a>
+      <a href="#plan">Study plan</a>
+      <a href="#readings">Reading list</a>
+    </nav>
+
+    <div class="progress-summary">
+      <span id="progress-text">Loading…</span>
+      <div class="bar"><span id="progress-bar"></span></div>
+    </div>
+
+    <h2 id="quizzes">Weekly quizzes</h2>
+    <p class="muted small">Take each one after finishing that week's readings and exercise.</p>
+    <div class="grid" id="weekly"></div>
+
+    <h2>Final test</h2>
+    <div class="grid" id="final"></div>
+
+
+    <h2 id="plan">7-week study plan</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Week</th><th>Focus</th><th>Readings</th><th>Do</th></tr></thead>
+        <tbody id="plan-rows"></tbody>
+      </table>
+    </div>
+
+    <h2 id="readings">Reading list</h2>
+    <div id="reading-list"></div>
+
+    <footer>Quiz scores are saved in this browser only. <a href="#" id="reset">Reset scores</a></footer>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
