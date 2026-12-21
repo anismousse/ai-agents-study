@@ -92,9 +92,7 @@
         16,
         17,
         18,
-        19,
-        20,
-        21
+        19
       ],
       "count": 6,
       "path": "quizzes/weekly/week-7-gateways-auth-registries.json"
@@ -137,9 +135,9 @@
       "n": 1,
       "title": "Building effective agents",
       "author": "Anthropic",
-      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
       "group": "Foundations",
-      "why": "Workflows vs. agents, core patterns"
+      "why": "Workflows vs. agents, core patterns. Read the patterns; skip the note at the top about newer tooling"
     },
     {
       "n": 2,
@@ -283,15 +281,15 @@
       "author": "MCP Skills Over MCP working group",
       "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2640-skills-extension.md",
       "group": "Gateways & security",
-      "why": "The proposed standard for serving skills over MCP. Decision log: https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/decisions.md"
+      "why": "The standard for serving skills over MCP, final since September 2026. Decision log: https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/decisions.md"
     },
     {
       "n": 20,
       "title": "Closing the agentic AI productionization gap",
       "author": "Bloomberg",
-      "url": "https://www.bloomberg.com/company/wp-json/wp/v2/posts/42948",
+      "url": "https://www.bloomberg.com/company/stories/closing-the-agentic-ai-productionization-gap-bloomberg-embraces-mcp/",
       "group": "Gateways & security",
-      "why": "An enterprise MCP platform in production: client proxy, identity exchange, middleware"
+      "why": "Optional. An enterprise MCP platform in production: client proxy, identity exchange, middleware"
     },
     {
       "n": 21,
@@ -299,7 +297,7 @@
       "author": "Linux Foundation",
       "url": "https://a2a-protocol.org/v1.0.0/specification/",
       "group": "Gateways & security",
-      "why": "Agent-to-agent standard: Agent Cards, tasks, and how it complements MCP"
+      "why": "Optional. Agent-to-agent standard: Agent Cards, tasks, and how it complements MCP"
     }
   ],
   "plan": [

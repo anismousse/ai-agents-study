@@ -2,7 +2,7 @@
 
 | # | Reading | Author | Group | Why |
 |---|---|---|---|---|
-| 1 | [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | Anthropic | Foundations | Workflows vs. agents, core patterns |
+| 1 | [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic | Foundations | Workflows vs. agents, core patterns. Read the patterns; skip the note at the top about newer tooling |
 | 2 | [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) | Lilian Weng | Foundations | Classic overview: planning, memory, tool use |
 | 3 | [ReAct / Toolformer](https://arxiv.org/abs/2210.03629) | Papers | Foundations | Skim for the ideas behind tool calling (Toolformer: https://arxiv.org/abs/2302.04761) |
 | 4 | [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | Anthropic | Tools & context | Naming, descriptions, response shaping, tool evals |
@@ -20,6 +20,6 @@
 | 16 | [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) | Model Context Protocol | Gateways & security | Confused deputy, token passthrough, SSRF, scope minimization |
 | 17 | [Introducing the MCP Registry](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/) | MCP blog | Gateways & security | Public catalog, moderation, and private subregistries for enterprises |
 | 18 | [Making Claude Code more secure with sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) | Anthropic | Gateways & security | Filesystem and network isolation for agent-run code |
-| 19 | [SEP-2640: Skills Extension](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2640-skills-extension.md) | MCP Skills Over MCP working group | Gateways & security | The proposed standard for serving skills over MCP. Decision log: https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/decisions.md |
-| 20 | [Closing the agentic AI productionization gap](https://www.bloomberg.com/company/wp-json/wp/v2/posts/42948) | Bloomberg | Gateways & security | An enterprise MCP platform in production: client proxy, identity exchange, middleware |
-| 21 | [A2A Protocol Specification v1.0](https://a2a-protocol.org/v1.0.0/specification/) | Linux Foundation | Gateways & security | Agent-to-agent standard: Agent Cards, tasks, and how it complements MCP |
+| 19 | [SEP-2640: Skills Extension](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2640-skills-extension.md) | MCP Skills Over MCP working group | Gateways & security | The standard for serving skills over MCP, final since September 2026. Decision log: https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/decisions.md |
+| 20 | [Closing the agentic AI productionization gap](https://www.bloomberg.com/company/stories/closing-the-agentic-ai-productionization-gap-bloomberg-embraces-mcp/) | Bloomberg | Gateways & security | Optional. An enterprise MCP platform in production: client proxy, identity exchange, middleware |
+| 21 | [A2A Protocol Specification v1.0](https://a2a-protocol.org/v1.0.0/specification/) | Linux Foundation | Gateways & security | Optional. Agent-to-agent standard: Agent Cards, tasks, and how it complements MCP |

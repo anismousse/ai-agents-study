@@ -8,9 +8,7 @@
     16,
     17,
     18,
-    19,
-    20,
-    21
+    19
   ],
   "description": "MCP authorization, MCP security best practices, the MCP Registry, sandboxing",
   "questions": [
